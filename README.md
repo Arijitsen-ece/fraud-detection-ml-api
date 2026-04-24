@@ -27,9 +27,18 @@ Credit card fraud is rare but highly impactful.
 
 👉 Challenges:
 
-* Extremely imbalanced dataset (~0.02% fraud) 
+* Extremely imbalanced dataset (~0.02% fraud)
 * Need high precision (avoid false alarms)
 * Need high recall (catch fraud cases)
+
+---
+
+## 📂 Dataset
+
+Dataset is not included in this repository due to size limitations.
+
+👉 Download from Kaggle:
+https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud
 
 ---
 
@@ -61,23 +70,45 @@ Raw Data → Preprocessing → SMOTE → Model Training → Evaluation → API D
 | Recall    | Good   |
 | F1 Score  | Strong |
 
-> Accuracy alone is misleading in imbalanced datasets.
+> ⚠️ Accuracy alone is misleading in imbalanced datasets.
 
 ---
 
 ## 📁 Project Structure
 
 ```text
-src/
-  ├── app.py          # FastAPI server
-  ├── predict.py      # Prediction logic
-  ├── schema.py       # Input validation
+fraud-detection-ml-api/
+│
+├── src/
+│   ├── app.py          # FastAPI server
+│   ├── predict.py      # Prediction logic
+│   ├── schema.py       # Input validation
+│
+├── notebook/
+│   └── eda.ipynb
+│
+├── models/
+│   └── fraud_model.pkl   # (Generated after training)
+│
+├── requirements.txt
+├── README.md
+└── .gitignore
+```
 
-models/
-  └── fraud_model.pkl
+---
 
-notebook/
-  └── eda.ipynb
+## 📦 Model
+
+Model file is not included in the repository.
+
+👉 To generate the model:
+
+1. Run the notebook (`eda.ipynb`)
+2. Train the model
+3. Save it as:
+
+```text
+models/fraud_model.pkl
 ```
 
 ---
@@ -87,6 +118,12 @@ notebook/
 ```bash
 pip install -r requirements.txt
 python -m uvicorn src.app:app --reload
+```
+
+👉 Open in browser:
+
+```
+http://127.0.0.1:8000/docs
 ```
 
 ---
@@ -120,11 +157,11 @@ POST /predict
 
 ## 📌 Key Features
 
-✔ Handles imbalanced data (SMOTE)
+✔ Handles imbalanced data using SMOTE
 ✔ Advanced model (XGBoost)
 ✔ Production-ready API
 ✔ Input validation with Pydantic
-✔ Real-time predictions
+✔ Real-time fraud prediction
 
 ---
 
@@ -141,8 +178,11 @@ POST /predict
 
 **Arijit Sen**
 
+🔗 LinkedIn:
+https://www.linkedin.com/in/arijit-sen-188864228
+
 ---
 
-## ⭐ If you like this project
+## ⭐ Support
 
-Give it a ⭐ on GitHub!
+If you like this project, consider giving it a ⭐ on GitHub!
